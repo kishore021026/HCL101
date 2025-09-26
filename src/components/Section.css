@@ -1,0 +1,149 @@
+.section {
+  padding: 60px 20px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  position: relative;
+  color: #222;
+  animation: glitch 1.5s infinite;
+}
+
+@keyframes glitch {
+  0% {
+    text-shadow: 2px 0 red, -2px 0 cyan;
+  }
+  25% {
+    text-shadow: -2px 0 red, 2px 0 cyan;
+  }
+  50% {
+    text-shadow: 2px 2px red, -2px -2px cyan;
+  }
+  75% {
+    text-shadow: -2px -2px red, 2px 2px cyan;
+  }
+  100% {
+    text-shadow: 2px 0 red, -2px 0 cyan;
+  }
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.items.horizontal {
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.items.vertical .item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.items.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.item {
+  max-width: 300px;
+  padding: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+}
+
+.icon:hover {
+  transform: scale(1.2);
+}
+
+.item h3 {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+.section.gradient {
+  background: linear-gradient(135deg, #e0f7fa, #e0f2f1);
+}
+
+.grouped-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+.group {
+  max-width: 600px;
+  text-align: left;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.group:hover {
+  transform: scale(1.02);
+}
+
+.group h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.group ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.group ul li {
+  margin-bottom: 5px;
+  padding-left: 1em;
+  text-indent: -1em;
+}
+
+@media (max-width: 768px) {
+  .items.horizontal {
+    flex-direction: column;
+  }
+
+  .items.grid {
+    grid-template-columns: 1fr;
+  }
+
+  .group {
+    width: 90%;
+  }
+}
